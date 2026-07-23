@@ -3,7 +3,7 @@ import { skillGroups } from '@/lib/data';
 
 export default function Kompetenzen() {
   return (
-    <Section id='kompetenzen' eyebrow='Kompetenzen' title='Technologien und Arbeitsweise'>
+    <Section id='kompetenzen' eyebrow='Kompetenzen' title='Technologien'>
       <div className='grid gap-4 sm:grid-cols-2 lg:grid-cols-3'>
         {skillGroups.map((group) => (
           <div
