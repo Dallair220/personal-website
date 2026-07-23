@@ -36,7 +36,7 @@ export default function Hero() {
         </p>
         <p className='animate-fade-up animate-delay-2 mt-4 flex items-center gap-1.5 text-sm text-slate-500'>
           <LuMapPin aria-hidden className='text-steel-500' />
-          {site.location}, Deutschland
+          {site.location} · Remote
         </p>
 
         <div className='animate-fade-up animate-delay-3 mt-9 flex flex-wrap items-center gap-3'>
@@ -51,7 +51,7 @@ export default function Hero() {
             href={site.github}
             target='_blank'
             rel='noreferrer'
-            className='inline-flex items-center gap-2 rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-navy-900 transition-colors hover:border-steel-400 hover:bg-steel-50'
+            className='inline-flex flex-1 items-center justify-center gap-2 rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-navy-900 transition-colors hover:border-steel-400 hover:bg-steel-50 sm:flex-none sm:justify-start'
           >
             <FaGithub aria-hidden className='text-base' />
             GitHub
@@ -60,7 +60,7 @@ export default function Hero() {
             href={site.linkedin}
             target='_blank'
             rel='noreferrer'
-            className='inline-flex items-center gap-2 rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-navy-900 transition-colors hover:border-steel-400 hover:bg-steel-50'
+            className='inline-flex flex-1 items-center justify-center gap-2 rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-navy-900 transition-colors hover:border-steel-400 hover:bg-steel-50 sm:flex-none sm:justify-start'
           >
             <FaLinkedinIn aria-hidden className='text-base' />
             LinkedIn
