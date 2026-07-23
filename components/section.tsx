@@ -13,7 +13,7 @@ export default function Section({ id, eyebrow, title, children, className }: Sec
     <section
       id={id}
       aria-labelledby={`${id}-heading`}
-      className={clsx('scroll-mt-16 border-t border-slate-200/70 py-16 sm:py-24', className)}
+      className={clsx('scroll-mt-10 border-t border-slate-200/70 py-16 sm:py-24', className)}
     >
       <div className='mx-auto max-w-content px-5 sm:px-8'>
         <p className='text-xs font-semibold uppercase tracking-[0.18em] text-steel-600'>{eyebrow}</p>

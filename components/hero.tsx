@@ -5,8 +5,12 @@ import portrait from '@/public/portrait.jpg';
 import { site } from '@/lib/data';
 
 export default function Hero() {
+  // Auf Mobile nur "Fullstack-Entwickler", der Zusatz erscheint ab sm.
+  const [roleMain, ...roleRest] = site.role.split(' · ');
+  const roleSuffix = roleRest.length ? ` · ${roleRest.join(' · ')}` : '';
+
   return (
-    <section id='start' className='scroll-mt-16'>
+    <section id='start' className='scroll-mt-10'>
       <div className='mx-auto max-w-content px-5 py-16 sm:px-8 sm:py-24'>
         <div className='flex items-center gap-5 sm:gap-8'>
           <Image
@@ -14,14 +18,15 @@ export default function Hero() {
             alt={`Porträt von ${site.name}`}
             priority
             quality={90}
-            sizes='(min-width: 640px) 128px, 80px'
-            className='h-20 w-20 shrink-0 rounded-2xl object-cover ring-1 ring-slate-200 sm:h-32 sm:w-32'
+            sizes='(min-width: 640px) 112px, 96px'
+            className='h-24 w-24 shrink-0 rounded-2xl object-cover ring-1 ring-slate-200 sm:h-28 sm:w-28'
           />
 
           <div className='min-w-0'>
             <h1 className='animate-fade-up text-3xl font-semibold sm:text-5xl'>{site.name}</h1>
             <p className='animate-fade-up animate-delay-1 mt-2 text-lg font-medium text-steel-600 sm:mt-3 sm:text-xl'>
-              {site.role}
+              {roleMain}
+              {roleSuffix && <span className='hidden sm:inline'>{roleSuffix}</span>}
             </p>
           </div>
         </div>
@@ -37,7 +42,7 @@ export default function Hero() {
         <div className='animate-fade-up animate-delay-3 mt-9 flex flex-wrap items-center gap-3'>
           <a
             href={`mailto:${site.email}`}
-            className='inline-flex items-center gap-2 rounded-lg bg-navy-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-navy-800'
+            className='inline-flex w-full items-center justify-center gap-2 rounded-lg bg-navy-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-navy-800 sm:w-auto sm:justify-start'
           >
             <LuMail aria-hidden className='text-base' />
             {site.email}
