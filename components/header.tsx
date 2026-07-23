@@ -1,57 +1,49 @@
 'use client';
 
-import React from 'react';
-import { motion } from 'framer-motion';
-import { links } from '@/lib/data';
 import Link from 'next/link';
 import clsx from 'clsx';
-import { useActiveSectionContext } from '@/context/active-section-context';
+import { links, site } from '@/lib/data';
+import { useActiveSection } from '@/lib/hooks';
+
+const sectionIds = links.map((link) => link.hash.slice(1));
 
 export default function Header() {
-  const { activeSection, setActiveSection, setTimeOfLastClick } = useActiveSectionContext();
+  const active = useActiveSection(sectionIds);
 
   return (
-    <header className='z-[999] relative'>
-      <motion.div
-        className='fixed top-0 left-1/2 -translate-x-1/2 h-[3.3rem] w-full rouded-none border border-white border-opacity-40 bg-white bg-opacity-80 shadow-lg shadow-black/[0.03] backdrop-blur-[0.5rem] sm:top-6 sm:h-[3.25rem] sm:w-[36rem] sm:rounded-full'
-        initial={{ y: -100, x: '-50%', opacity: 0 }}
-        animate={{ y: 0, x: '-50%', opacity: 1 }}
-      ></motion.div>
+    <header className='sticky top-0 z-50 border-b border-slate-200/70 bg-white/85 backdrop-blur-md'>
+      <div className='mx-auto flex h-16 max-w-content items-center gap-3 px-5 sm:gap-8 sm:px-8'>
+        <Link
+          href='/#start'
+          className='shrink-0 text-[0.95rem] font-semibold tracking-tighter text-navy-900'
+        >
+          {site.name}
+        </Link>
 
-      <nav className='flex fixed top-[0.15rem] left-1/2 h-12 -translate-x-1/2 py-2 sm:top-[1.7rem] sm:h-[initial] sm:py-0'>
-        <ul className='flex w-[22rem] flex-wrap items-center justify-center gap-y-1 text-[0.9rem] font-medium text-gray-500 sm:w-[initial] sm:flex-nowrap sm:gap-5'>
-          {links.map((link) => (
-            <motion.li
-              className='h-3/4 flex items-center justify-center relative'
-              key={link.hash}
-              initial={{ y: -100, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-            >
+        <nav
+          aria-label='Hauptnavigation'
+          className='-mr-1 flex min-w-0 flex-1 items-center justify-start gap-0.5 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] sm:justify-end sm:gap-1 [&::-webkit-scrollbar]:hidden'
+        >
+          {links.map((link) => {
+            const isActive = active === link.hash.slice(1);
+            return (
               <Link
+                key={link.hash}
+                href={`/${link.hash}`}
+                aria-current={isActive ? 'true' : undefined}
                 className={clsx(
-                  'flex w-full items-center justify-center p-3 hover:text-gray-950 transition',
-                  { 'text-gray-950': activeSection === link.name }
+                  'whitespace-nowrap rounded-full px-3 py-1.5 text-sm transition-colors',
+                  isActive
+                    ? 'bg-steel-50 font-medium text-navy-900'
+                    : 'text-slate-500 hover:text-navy-900'
                 )}
-                href={link.hash}
-                onClick={() => {
-                  setActiveSection(link.name);
-                  // we need to set the time of the last click to prevent the section from being set again when the user clicks on a header link
-                  setTimeOfLastClick(Date.now());
-                }}
               >
                 {link.name}
-                {link.name === activeSection && (
-                  <motion.span
-                    layoutId='activeSection'
-                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                    className='bg-gray-100 rounded-full absolute inset-0 -z-10'
-                  ></motion.span>
-                )}
               </Link>
-            </motion.li>
-          ))}
-        </ul>
-      </nav>
+            );
+          })}
+        </nav>
+      </div>
     </header>
   );
 }

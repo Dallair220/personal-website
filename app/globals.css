@@ -2,27 +2,60 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  --line-color: #e5e7eb;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white text-slate-600 antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-navy-900 tracking-tighter;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-steel-500 ring-offset-2 rounded-sm;
+  }
+
+  ::selection {
+    @apply bg-steel-200 text-navy-900;
+  }
 }
 
-*::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+@layer utilities {
+  .animate-delay-1 {
+    animation-delay: 60ms;
+  }
+  .animate-delay-2 {
+    animation-delay: 120ms;
+  }
+  .animate-delay-3 {
+    animation-delay: 180ms;
+  }
 }
-*::-webkit-scrollbar-track {
-  background-color: rgba(193, 193, 193, 0.5);
-  border-radius: 16px;
-}
-*::-webkit-scrollbar-track:hover {
-  background-color: rgba(193, 193, 193, 0.8);
-  border-radius: 16px;
-}
-*::-webkit-scrollbar-thumb {
-  background-color: rgba(88, 101, 242, 0.5);
-  border-radius: 16px;
-}
-*::-webkit-scrollbar-thumb:active {
-  background-color: #5865f2;
-  border-radius: 16px;
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

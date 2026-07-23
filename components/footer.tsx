@@ -1,33 +1,22 @@
-'use client';
-
-import React, { useState } from 'react';
-import Modal from './modal';
+import Link from 'next/link';
+import { site } from '@/lib/data';
 
 export default function Footer() {
-  const [modalOpen, setModalOpen] = useState(false);
-
   return (
-    <footer className='pb-10 px-4 text-center text-gray-500'>
-      <small className='text-xs'>&copy; {new Date().getFullYear()} Paul Hermann. </small>
-
-      <button
-        onClick={() => setModalOpen(true)}
-        className='text-xs underline hover:text-gray-950 hover:no-underline'
-      >
-        Impressum
-      </button>
-
-      {modalOpen && (
-        <Modal handleClose={() => setModalOpen(false)}>
-          <h3 className='text-2xl font-medium text-gray-950 mb-8'>Impressum</h3>
-          <ul className='text-gray-950 text-left ml-2'>
-            <li className='font-medium'>Paul Hermann</li>
-            <li>Kendenicher Str. 4</li>
-            <li>50969 Köln</li>
-            <li>Deutschland</li>
-          </ul>
-        </Modal>
-      )}
+    <footer className='border-t border-slate-200/70 bg-navy-50/50'>
+      <div className='mx-auto flex max-w-content flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-8 text-sm text-slate-500 sm:px-8'>
+        <p>
+          &copy; {new Date().getFullYear()} {site.name}
+        </p>
+        <div className='flex gap-6'>
+          <a href={`mailto:${site.email}`} className='transition-colors hover:text-navy-900'>
+            {site.email}
+          </a>
+          <Link href='/impressum' className='transition-colors hover:text-navy-900'>
+            Impressum
+          </Link>
+        </div>
+      </div>
     </footer>
   );
 }
