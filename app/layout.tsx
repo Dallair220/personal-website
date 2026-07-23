@@ -2,31 +2,74 @@ import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
 import Header from '@/components/header';
-import ActiveSectionContextProvider from '@/context/active-section-context';
 import Footer from '@/components/footer';
+import { site } from '@/lib/data';
 
-const inter = Inter({ subsets: ['latin'] });
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+});
+
+const title = `${site.name} · Fullstack-Entwickler React & Node.js`;
+const description =
+  'Paul Hermann, Fullstack-Entwickler aus Köln. Moderne Webanwendungen mit React, Next.js, TypeScript und Node.js, von der Datenbank über die Backend-Logik bis zur Oberfläche.';
 
 export const metadata: Metadata = {
-  title: 'Paul Hermann | Persönliche Webseite',
-  description: 'Paul Hermann ist ein Full-Stack-Entwickler mit über 2 Jahre Erfahrung.',
+  metadataBase: new URL(site.url),
+  title: {
+    default: title,
+    template: `%s · ${site.name}`,
+  },
+  description,
+  keywords: [
+    'Fullstack-Entwickler Köln',
+    'Fullstack-Entwickler',
+    'React Entwickler',
+    'Next.js Entwickler',
+    'Node.js Entwickler',
+    'TypeScript Entwickler',
+    'Softwareentwickler Köln',
+    'Webentwicklung Köln',
+    'NestJS',
+    'Paul Hermann',
+  ],
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    locale: 'de_DE',
+    url: site.url,
+    siteName: site.name,
+    title,
+    description,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title,
+    description,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
+  },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang='en' className='!scroll-smooth'>
-      <body className={`${inter.className} bg-gray-50 text-gray-950 relative pt-28 sm:pt-36`}>
-        <div className='bg-[#FFFBD8] absolute top-[-1rem] -z-10 left-[-35rem] h-[31.25rem] w-[50rem] rounded-full blur-[10rem] sm:w-[68.75rem] md:left-[-33rem] lg:left-[-28rem] xl:left-[-15rem] 2xl:left-[-5rem]'></div>
-        <div className='bg-[#5865F2] bg-opacity-30 absolute top-[-6rem] -z-10 right-[11rem] h-[31.25rem] w-[31.25rem] rounded-full blur-[10rem] sm:w-[68.75rem]'></div>
-        <ActiveSectionContextProvider>
-          <Header />
-          {children}
-          <Footer />
-        </ActiveSectionContextProvider>
+    <html lang='de' className={inter.variable}>
+      <body className='flex min-h-screen flex-col font-sans'>
+        <a
+          href='#profil'
+          className='sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-navy-900 focus:px-4 focus:py-2 focus:text-sm focus:text-white'
+        >
+          Zum Inhalt springen
+        </a>
+        <Header />
+        <main className='flex-1'>{children}</main>
+        <Footer />
       </body>
     </html>
   );
