@@ -37,32 +37,8 @@ export default function Impressum() {
           </a>
         </p>
 
-        <h2 className='mt-10 text-lg font-semibold'>
-          Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
-        </h2>
-        <address className='mt-4 not-italic leading-relaxed text-slate-600'>
-          {site.name}
-          <br />
-          Kendenicher Str. 4
-          <br />
-          50969 Köln
-        </address>
-
-        <h2 className='mt-10 text-lg font-semibold'>Haftung für Inhalte</h2>
-        <p className='mt-4 leading-relaxed text-slate-600'>
-          Als Diensteanbieter bin ich gemäß § 7 Abs. 1 DDG für eigene Inhalte auf diesen Seiten nach
-          den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 DDG bin ich als Diensteanbieter
-          jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu
-          überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.
-        </p>
-
-        <h2 className='mt-10 text-lg font-semibold'>Haftung für Links</h2>
-        <p className='mt-4 leading-relaxed text-slate-600'>
-          Dieses Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte ich keinen
-          Einfluss habe. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder
-          Betreiber der Seiten verantwortlich. Bei Bekanntwerden von Rechtsverletzungen werden
-          derartige Links umgehend entfernt.
-        </p>
+        <h2 className='mt-10 text-lg font-semibold'>Verantwortlich nach § 18 Abs. 2 MStV</h2>
+        <p className='mt-4 leading-relaxed text-slate-600'>{site.name}, Anschrift wie oben.</p>
 
         <Link
           href='/'

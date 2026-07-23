@@ -68,7 +68,7 @@ export const timeline = [
     title: 'B.Sc. Wirtschaftsinformatik',
     org: 'TH Köln, University of Applied Sciences',
     period: '',
-    description: 'Abschlussnote 1,8 (Top 10 %). Schwerpunkt Software Engineering und Webentwicklung.',
+    description: 'Abschlussnote 1,8 (Top 10%). Schwerpunkt Software Engineering und Webentwicklung.',
   },
 ] as const;
 
