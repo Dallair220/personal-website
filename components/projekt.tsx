@@ -15,12 +15,12 @@ export default function Projekt() {
 
           <p className='mt-5 max-w-3xl leading-relaxed text-slate-300'>{project.summary}</p>
 
-          <dl className='mt-10 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-white/10 pt-9 sm:grid-cols-3'>
+          <dl className='mt-10 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 border-t border-white/10 pt-9 sm:grid-cols-3'>
             {project.metrics.map((metric) => (
               <div key={metric.label}>
                 <dt className='sr-only'>{metric.label}</dt>
                 <dd>
-                  <span className='block text-3xl font-semibold tracking-tighter text-white sm:text-4xl'>
+                  <span className='block whitespace-nowrap text-[1.375rem] font-semibold tracking-tighter text-white sm:text-4xl'>
                     {metric.value}
                   </span>
                   <span className='mt-1.5 block text-sm leading-snug text-slate-400'>

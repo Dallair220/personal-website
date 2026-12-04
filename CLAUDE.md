@@ -37,7 +37,7 @@ The site positions Paul Hermann for the DACH B2B market. When editing copy, keep
 - The Boostopia project is presented as a **production online marketplace**. Never frame it as a gaming or boosting platform: no link to boostopia.gg, no mention of gaming, League of Legends, Riot, or Discord in the Boostopia texts. Discord as an OAuth provider in the skills list is fine (Paul, 12/2026).
 - No PostgreSQL or other unproven skills; relational experience is listed as "SQL (SQLite, SQL Server)" as in the CV.
 - No availability or freelance signal beyond "Remote, vereinzelt vor Ort", and no phone number (both stay in the CV).
-- No monetary figures, no revenue, no currency symbols.
+- No revenue or rate figures. The only monetary figure is the Boostopia payment volume as in the CV ("100.000 €+ abgewickelte Zahlungen", Paul, 12/2026); label it as payments processed, never as revenue.
 - Do not name the current employer, and do not include internal or unpublished details.
 - No availability, hours, part-time, "available for hire", or rate statements.
 - No em-dashes; use commas or periods.

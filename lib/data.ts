@@ -29,7 +29,7 @@ export const profileText = [
 ] as const;
 
 export const focusAreas = [
-  'Feature-Entwicklung in bestehenden React/Node-Apps',
+  'Feature-Entwicklung mit React/Next.js und Node.js',
   'Agentische KI-Entwicklung',
   'LLM-Integration',
   'Payment- und API-Integrationen',
@@ -44,10 +44,10 @@ export const project = {
   summary:
     'Kunden bestellen und bezahlen online, Dienstleister übernehmen Aufträge und erhalten automatisierte Auszahlungen, ein Admin-Bereich steuert den Betrieb. Als Gründer habe ich die Plattform zuerst mit einem externen Team entwickeln lassen, dann die Codebasis selbst übernommen und live gebracht. Seit 12/2023 läuft sie produktiv, 2026 habe ich sie im laufenden Betrieb komplett modernisiert.',
   metrics: [
+    { value: '100.000 €+', label: 'abgewickelte Zahlungen' },
     { value: '1.600+', label: 'bezahlte Bestellungen' },
     { value: '650+', label: 'zahlende Kunden' },
-    { value: '2 Monate', label: 'von übernommener Codebasis zum Go-Live' },
-    { value: '3 Jahre', label: 'im Produktivbetrieb' },
+    { value: '2 Monate', label: 'von der Übernahme zum Go-Live' },
     { value: '140+', label: 'Releases in Produktion' },
     { value: '~200', label: 'automatisierte Testfälle' },
   ],
@@ -144,9 +144,9 @@ export const skillGroups = [
     title: 'KI-Entwicklung',
     skills: [
       'Claude Code (agentisch)',
-      'MCP (Jira, Figma, Playwright)',
+      'MCP',
       'Subagenten',
-      'Parallele Worktrees',
+      'Worktrees',
       'Codex',
       'LLM-Integration',
     ],
