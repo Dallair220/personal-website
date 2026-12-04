@@ -36,7 +36,7 @@ export default function Hero() {
         </p>
         <p className='animate-fade-up animate-delay-2 mt-4 flex items-center gap-1.5 text-sm text-slate-500'>
           <LuMapPin aria-hidden className='text-steel-500' />
-          {site.location} · Remote
+          {site.location} · {site.workMode}
         </p>
 
         <div className='animate-fade-up animate-delay-3 mt-9 flex flex-wrap items-center gap-3'>

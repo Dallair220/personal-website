@@ -13,7 +13,7 @@ const inter = Inter({
 
 const title = `${site.name} · Fullstack-Entwickler React & Node.js`;
 const description =
-  'Paul Hermann, Fullstack-Entwickler aus Köln. Moderne Webanwendungen mit React, Next.js, TypeScript und Node.js, von der Datenbank über die Backend-Logik bis zur Oberfläche.';
+  'Paul Hermann, Fullstack-Entwickler aus Köln. Webanwendungen mit React, Next.js, TypeScript und Node.js, Features komplett von der Oberfläche über API und Rechte bis zum Release. KI-gestützt mit Claude Code.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -32,6 +32,8 @@ export const metadata: Metadata = {
     'Softwareentwickler Köln',
     'Webentwicklung Köln',
     'NestJS',
+    'Claude Code',
+    'KI-gestützte Entwicklung',
     'Paul Hermann',
   ],
   authors: [{ name: site.name, url: site.url }],

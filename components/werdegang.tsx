@@ -19,6 +19,19 @@ export default function Werdegang() {
             </div>
             <p className='mt-1 text-sm font-medium text-steel-600'>{entry.org}</p>
             <p className='mt-3 max-w-3xl leading-relaxed text-slate-600'>{entry.description}</p>
+            {entry.points && (
+              <ul className='mt-4 max-w-3xl space-y-2'>
+                {entry.points.map((point) => (
+                  <li key={point} className='flex gap-3 text-slate-600'>
+                    <span
+                      aria-hidden
+                      className='mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-steel-400'
+                    />
+                    <span className='leading-relaxed'>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
           </li>
         ))}
       </ol>

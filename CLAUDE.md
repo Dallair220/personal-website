@@ -18,7 +18,7 @@ No test suite is configured.
 
 Personal website built with **Next.js 14 App Router**, **TypeScript**, and **Tailwind CSS**. One content page plus a separate `/impressum` route.
 
-**Data layer**: all site copy lives in `lib/data.ts` as typed `as const` values: `site` (identity, contact, URLs), `links` (nav), `profileText`, `project`, `currentWork`, `timeline`, `skillGroups`. This is the only file to edit for content changes.
+**Data layer**: all site copy lives in `lib/data.ts` as typed `as const` values: `site` (identity, contact, URLs), `links` (nav), `profileText`, `focusAreas`, `project`, `timeline` (entries may carry `points` bullets), `skillGroups`. This is the only file to edit for content changes. The source of truth for facts and numbers is the master CV (`freelance/cv/Paul_Hermann_Freelancer-Profil.html`): keep the site in line with it, minus the excluded details below.
 
 **Components**: every component is a Server Component except `components/header.tsx`. `components/section.tsx` is the shared wrapper that renders the eyebrow, heading, and section `id`. Sections: `Hero → Profil → Projekt → Werdegang → Kompetenzen → Kontakt`.
 
@@ -34,7 +34,9 @@ Personal website built with **Next.js 14 App Router**, **TypeScript**, and **Tai
 
 The site positions Paul Hermann for the DACH B2B market. When editing copy, keep to these constraints:
 
-- The Boostopia project is presented as a **production online marketplace**. Never frame it as a gaming or boosting platform: no link to boostopia.gg, no mention of gaming, League of Legends, Riot, or Discord.
+- The Boostopia project is presented as a **production online marketplace**. Never frame it as a gaming or boosting platform: no link to boostopia.gg, no mention of gaming, League of Legends, Riot, or Discord in the Boostopia texts. Discord as an OAuth provider in the skills list is fine (Paul, 12/2026).
+- No PostgreSQL or other unproven skills; relational experience is listed as "SQL (SQLite, SQL Server)" as in the CV.
+- No availability or freelance signal beyond "Remote, vereinzelt vor Ort", and no phone number (both stay in the CV).
 - No monetary figures, no revenue, no currency symbols.
 - Do not name the current employer, and do not include internal or unpublished details.
 - No availability, hours, part-time, "available for hire", or rate statements.
