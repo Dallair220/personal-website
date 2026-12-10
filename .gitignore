@@ -37,3 +37,6 @@ next-env.d.ts
 
 # private, do not commit (Freelance-Profil mit Telefonnummer / Arbeitgebername)
 /Paul_Hermann_Freelancer_Profil.pdf
+
+# local screenshots
+screenshots
